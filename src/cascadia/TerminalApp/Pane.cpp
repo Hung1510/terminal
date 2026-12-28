@@ -1504,6 +1504,8 @@ void Pane::_CloseChild(const bool closeFirst)
         _splitState = remainingChild->_splitState;
         _firstChild = remainingChild->_firstChild;
         _secondChild = remainingChild->_secondChild;
+        // GH#20988: the split position belongs to the children we just took over.
+        _desiredSplitPosition = remainingChild->_desiredSplitPosition;
 
         // Set up new close handlers on the children
         _SetupChildCloseHandlers();
